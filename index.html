@@ -150,178 +150,6 @@
     @keyframes wave { 0%,100% { transform: rotate(0) } 20% { transform: rotate(16deg) } 40% { transform: rotate(-10deg) } 60% { transform: rotate(14deg) } 80% { transform: rotate(-6deg) } }
   }
 
-/* 3D Skills Sphere */
-.skills-sphere-wrap {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 540px;
-  overflow: hidden;
-  perspective: 1200px;
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at center, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%),
-    var(--bg);
-}
-
-.skills-sphere-wrap::before,
-.skills-sphere-wrap::after {
-  position: absolute;
-  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-.skills-sphere-wrap::before {
-  width: 390px;
-  height: 160px;
-  transform: rotateX(68deg);
-}
-
-.skills-sphere-wrap::after {
-  width: 160px;
-  height: 390px;
-  transform: rotateY(68deg);
-}
-
-.skills-sphere {
-  position: relative;
-  width: min(78vw, 430px);
-  height: min(78vw, 430px);
-  transform-style: preserve-3d;
-  animation: skills-sphere-spin 28s linear infinite;
-}
-
-.skills-sphere:hover {
-  animation-play-state: paused;
-}
-
-.skills-sphere-core {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  display: grid;
-  width: 118px;
-  height: 118px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 25%, var(--accent), #111827 72%);
-  color: white;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.14em;
-  text-align: center;
-  text-transform: uppercase;
-  transform: translate(-50%, -50%) translateZ(0);
-  box-shadow:
-    0 0 35px color-mix(in srgb, var(--accent) 55%, transparent),
-    inset 0 0 25px rgba(255, 255, 255, 0.14);
-}
-
-.skill-orb {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 148px;
-  transform:
-    translate(-50%, -50%)
-    rotateY(var(--theta))
-    rotateX(var(--phi))
-    translateZ(205px);
-  transform-style: preserve-3d;
-}
-
-.skill-orb-card {
-  display: block;
-  padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--bg) 78%, var(--accent));
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-  white-space: nowrap;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease,
-    transform 180ms ease;
-  transform: rotateY(calc(var(--theta) * -1)) rotateX(calc(var(--phi) * -1));
-}
-
-.skill-orb-card:hover {
-  background: var(--accent);
-  color: white;
-  box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 65%, transparent);
-  transform:
-    rotateY(calc(var(--theta) * -1))
-    rotateX(calc(var(--phi) * -1))
-    scale(1.12);
-}
-
-.skills-sphere-caption {
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  left: 1rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  text-align: center;
-}
-
-@keyframes skills-sphere-spin {
-  from {
-    transform: rotateX(-8deg) rotateY(0deg);
-  }
-
-  to {
-    transform: rotateX(-8deg) rotateY(360deg);
-  }
-}
-
-@media (max-width: 640px) {
-  .skills-sphere-wrap {
-    min-height: 430px;
-  }
-
-  .skills-sphere {
-    width: 300px;
-    height: 300px;
-  }
-
-  .skill-orb {
-    width: 122px;
-    transform:
-      translate(-50%, -50%)
-      rotateY(var(--theta))
-      rotateX(var(--phi))
-      translateZ(138px);
-  }
-
-  .skill-orb-card {
-    padding: 0.65rem 0.7rem;
-    font-size: 0.68rem;
-  }
-
-  .skills-sphere-core {
-    width: 92px;
-    height: 92px;
-    font-size: 0.62rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skills-sphere {
-    animation: none;
-  }
-}
-
-
   
 </style>
 </head>
@@ -2348,47 +2176,40 @@ function SkillCard({ s, i, shown }) {
 function Skills() {
   const [ref, shown] = useReveal();
 
+  const row = (key) => (
+    <div key={key} className="flex shrink-0 items-center gap-8 pr-8">
+      {marqueeWords.map((w, i) => (
+        <span key={w} className="flex items-center gap-8">
+          <span className={"marquee-word display" + (i % 3 === 0 ? " fill" : "")}>
+            {w}
+          </span>
+          <span className="accent-text text-2xl">✦</span>
+        </span>
+      ))}
+    </div>
+  );
+
   return (
     <section id="skills" className="mx-auto max-w-5xl px-5 py-12">
       <h2 className="display mb-6 text-3xl">Skills</h2>
 
-      <div
-        ref={ref}
-        className={"skills-sphere-wrap reveal" + (shown ? " in" : "")}
-      >
-        <div className="skills-sphere" aria-label="Rotating 3D skills sphere">
-          <div className="skills-sphere-core">
-            Tech<br />
-            Stack
-          </div>
-
-          {skills.map((skill, index) => {
-            const phi = Math.acos(
-              -1 + (2 * (index + 0.5)) / skills.length
-            );
-            const theta = Math.sqrt(skills.length * Math.PI) * phi;
-
-            return (
-              <div
-                key={skill.name}
-                className="skill-orb"
-                style={{
-                  "--phi": `${phi}rad`,
-                  "--theta": `${theta}rad`,
-                }}
-              >
-                <span className="skill-orb-card" title={skill.note}>
-                  {skill.name}
-                </span>
-              </div>
-            );
-          })}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {row("a")}
+          {row("b")}
         </div>
-
-        <p className="skills-sphere-caption">
-          Hover over a skill to explore the stack
-        </p>
       </div>
+
+      <ul ref={ref} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((s, i) => (
+          <SkillCard
+            key={s.name}
+            s={s}
+            i={i}
+            shown={shown}
+          />
+        ))}
+      </ul>
     </section>
   );
 }
