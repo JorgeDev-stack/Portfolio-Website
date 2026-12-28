@@ -199,7 +199,7 @@ const projects = [
   { id: 1, title: "ThinkNexus", tag: "AI · In progress", status: "in progress", blurb: "a multi-user RAG document platform, in progress",
     key: "thinknexus rag tenant workspace citation ingestion", more: "Under the hood it ingests documents asynchronously with Celery and Redis, chunks them by tokens, creates batched OpenAI embeddings and indexes them idempotently into PostgreSQL through Alembic migrations. Retrieval combines pgvector with full-text search using Reciprocal Rank Fusion, with workspace-level authorization in every query, no-answer handling and prompt-injection defenses.",
     desc: "Multi-tenant RAG document platform: upload PDF, DOCX and TXT files into workspaces and get answers with validated source citations. Async ingestion, hybrid pgvector and full-text retrieval, and streamed answers.",
-    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL + pgvector", "OpenAI API", "Celery", "Redis", "Docker"] },
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL + pgvector", "Ollama", "Celery", "Redis", "Docker"] },
   { id: 2, title: "Skanda Plastics Management System", tag: "Inventory", blurb: "an inventory and stock management platform for plastics manufacturing",
     key: "skanda plastics manufacturing supplier ledger stock inventory reconcil", more: "",
     desc: "Inventory and stock management platform for plastics manufacturing, with automated stock alerts, raw material tracking and supplier ledger reconciliation.",
@@ -213,7 +213,7 @@ const projects = [
 const skills = [
   { icon: "{ }", name: "Languages", note: "C#, Python, Java, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3" },
   { icon: ".NET", name: "Backend & APIs", note: "ASP.NET Core, FastAPI, Node.js, Express, REST APIs, JWT auth, SSE, RDLC reports" },
-  { icon: "✦", name: "Generative AI & LLMs", note: "OpenAI API, RAG, embeddings and vector search, hybrid search, prompt engineering" },
+  { icon: "✦", name: "Generative AI & LLMs", note: "Ollama, RAG, embeddings and vector search, hybrid search, prompt engineering" },
   { icon: "DB", name: "Databases & Storage", note: "PostgreSQL (pgvector, full-text search), Oracle, MongoDB, Redis, Alembic, S3-compatible storage" },
   { icon: "⚛", name: "Frontend", note: "React.js, Next.js, TypeScript, Tailwind CSS, responsive design" },
   { icon: "☁", name: "Cloud, DevOps & Practices", note: "AWS, GCP, Docker, GitHub Actions CI/CD, Git, Linux/Bash, Agile/Scrum, code reviews" },
