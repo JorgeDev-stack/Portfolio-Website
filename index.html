@@ -1473,7 +1473,7 @@ async function copyText(text) {
 // Put your resume in a folder named "resume" next to this page (in Vite or Next.js: public/resume/).
 // Use a .pdf or a .docx; just change the file name below to match.
 const RESUME_FOLDER = "resume/";
-const RESUME_FILE = "Jesus_Dion_Jorge_Resume.pdf";
+const RESUME_FILE = "Jesus_Dion_Jorge_Resume.docx";
 
 async function saveResume({ since = Date.now(), onConfirm } = {}) {
   const pause = () => new Promise((r) => setTimeout(r, Math.max(0, 900 - (Date.now() - since)))); // let the button animation play
