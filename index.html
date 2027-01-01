@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jesus Dion Jorge – Applied AI Engineer</title>
+<title>Jesus Dion Jorge – Applied AI &amp; Software Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +166,7 @@ const { useState, useEffect, useRef } = React;
 /* ---- 1. DATA: edit this to make the site yours ---- */
 const profile = {
   name: "Jesus Dion Jorge",
-  role: "Applied AI Engineer",
+  role: "Applied AI & Software Engineer",
   bio: "I build AI applications and the backend systems behind them. At Info Tech Corporation of Goa (ITG), working with the National Informatics Centre, I'm developing a RAG application in Python and FastAPI, and I've moved municipal systems from Oracle to PostgreSQL and on to Google Cloud SQL.",
   email: "jesus.jorge9810@gmail.com",
   phone: "+91-9284235677",
@@ -1109,7 +1109,7 @@ const Lanyard = ({
 
   return (
     <div ref={containerRef} className={('lanyard ' + className).trim()} style={style}>
-      {failed && fallback ? <img src={fallback} alt="Business card with name and role" style={{ display: 'block', margin: '0 auto', height: '100%', maxHeight: 420, width: 'auto', objectFit: 'contain' }} /> : null}
+      {failed && fallback ? <img src={fallback} alt="Business card with name and role" style={{ display: 'block', margin: '0 auto', height: '100%', maxHeight: 420, width: 'auto', objectFit: 'contain', ...(anchorX ? { position: 'absolute', top: 150, left: anchorX * 100 + '%', transform: 'translateX(-50%)' } : {}) }} /> : null}
     </div>
   );
 };
@@ -1331,10 +1331,10 @@ function Header({ dark, setDark, active, onOpenPalette, showCerts }) {
     <header className="sticky top-0 z-30 backdrop-blur" style={{ background: "color-mix(in srgb, var(--bg) 88%, transparent)", borderBottom: "1px solid var(--line)", paddingTop: "env(safe-area-inset-top, 0px)" }}>
       <nav className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 px-4 sm:px-5 md:h-[88px] md:flex-nowrap">
         <a href="#top" aria-label={profile.name} className="order-1 flex items-center gap-3 py-3">
-          <span aria-hidden="true" className="accent-bg display flex h-10 w-10 items-center justify-center rounded-xl text-lg sm:h-11 sm:w-11 md:h-10 md:w-10 md:text-lg lg:h-12 lg:w-12 lg:text-xl">JD</span>
+          <span aria-hidden="true" className="accent-bg display flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg sm:h-11 sm:w-11 md:h-10 md:w-10 md:text-lg lg:h-12 lg:w-12 lg:text-xl">JD</span>
           <span className="leading-none">
-            <span className="name-glow display block text-lg sm:text-2xl md:text-xl lg:text-[28px]">{profile.name}</span>
-            <span className="mt-1.5 block text-[11px] font-semibold uppercase tracking-[0.18em] md:text-xs" style={{ color: "var(--muted)" }}>{profile.role}</span>
+            <span className="name-glow display block whitespace-nowrap text-lg sm:text-2xl md:text-xl lg:text-[28px]">{profile.name}</span>
+            <span className="mt-1.5 hidden whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.06em] sm:block md:hidden lg:block" style={{ color: "var(--muted)" }}>{profile.role}</span>
           </span>
         </a>
         <ul className="order-3 flex w-full items-center justify-between pb-1 text-[13px] font-medium sm:text-sm md:order-2 md:w-auto md:gap-1 md:pb-0 lg:gap-2 lg:text-base">
@@ -1376,7 +1376,7 @@ function drawCard(side, accent, photo) {
     if (photo) { g.save(); g.beginPath(); g.arc(400, 360, 220, 0, Math.PI * 2); g.clip(); g.drawImage(photo, 180, 140, 440, 440); g.restore(); }
     g.textAlign = "left"; g.fillStyle = "#fff"; g.font = heading; g.fillText(profile.name, 70, 740);
     g.fillStyle = "#e1e8ff"; g.font = body; g.fillText(profile.role, 70, 812);
-    g.fillStyle = "#fff"; g.font = "500 30px Figtree, system-ui, sans-serif"; g.fillText(".NET  ·  React  ·  PostgreSQL", 70, 1058);
+    g.fillStyle = "#fff"; g.font = "500 30px Figtree, system-ui, sans-serif"; g.fillText("Python  ·  RAG  ·  .NET  ·  PostgreSQL", 70, 1058);
   } else {
     g.save(); rr(24, 24, 752, 1077, 48); g.clip();
     g.fillStyle = accent; g.fillRect(0, 0, 800, 1125);
