@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jesus Dion Jorge – AI Software Engineer</title>
+<title>Jesus Dion Jorge – Applied AI Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
@@ -166,21 +166,22 @@ const { useState, useEffect, useRef } = React;
 /* ---- 1. DATA: edit this to make the site yours ---- */
 const profile = {
   name: "Jesus Dion Jorge",
-  role: "Software Engineer",
-  bio: "Software Engineer with an MCA and hands-on experience in application development, database migration, backend development and reporting solutions. Currently a Junior Programmer at the National Informatics Centre, contributing to .NET-based administrative applications.",
+  role: "Applied AI Engineer",
+  bio: "I build AI applications and the backend systems behind them. At Info Tech Corporation of Goa (ITG), working with the National Informatics Centre, I'm developing a RAG application in Python and FastAPI, and I've moved municipal systems from Oracle to PostgreSQL and on to Google Cloud SQL.",
   email: "jesus.jorge9810@gmail.com",
   phone: "+91-9284235677",
   location: "Carmona, Salcete, Goa, India",
   linkedin: "https://www.linkedin.com/in/jesus-dion-jorge",
 };
 
+// The chatbot reads the first job's points by position: 0 AI, 1 backend, 2 migration, 3 reports, 4 performance.
 const experience = [
-  { dates: "Sep 2025 – Present", role: "Junior Programmer", org: "National Informatics Centre, Govt of India · Collectorate of South Goa District, Margao, Goa",
-    points: ["Migrated legacy database schemas and SQL queries from Oracle to PostgreSQL in a .NET administrative application.", "Built applications and RDLC reports for Municipal Administration Software."] },
+  { dates: "Sep 2025 – Present", role: "Junior Programmer", org: "Info Tech Corporation of Goa (ITG) · with the National Informatics Centre (NIC) and GSUDA · Collectorate of South Goa District, Margao, Goa",
+    points: ["Developing a RAG application in Python and FastAPI on Sarvam AI's LLM that identifies key details from certificates uploaded by municipal staff and answers questions grounded in municipal records.", "Design, develop and maintain administrative modules and business logic in C# and .NET Core for district public-administration systems.", "Migrated municipal systems end to end from Oracle to PostgreSQL, including schemas, stored procedures and 100+ SQL queries, then moved the databases from on-premise servers to Google Cloud SQL.", "Built and deployed 20+ dynamic RDLC reports for Municipal Administration Software, replacing manual compilation.", "Diagnosed slow reports using query execution plans and targeted indexing, reducing report time and query latency."] },
   { dates: "Mar – Jun 2025", role: "Full-Stack Web Developer Intern", org: "Kakunje Software Pvt. Ltd · Mangalore",
-    points: ["Developed dynamic web applications using full-stack development as per client requirements."] },
-  { dates: "Apr – Jun 2023", role: "Intern", org: "Department of Information Technology, Government of Goa · Panaji, Goa",
-    points: ["Contributed to examination and arrangement of government data."] },
+    points: ["Built client-facing web apps with React.js front ends and Node.js/Express REST services, including authentication, form validation and route guards, in an Agile team."] },
+  { dates: "Apr – Jun 2023", role: "IT & Data Operations Intern", org: "Department of Information Technology, Government of Goa · Panaji, Goa",
+    points: ["Validated and structured high-volume departmental datasets for state-level e-governance and digital public services."] },
 ];
 const education = [
   { dates: "2023 – 2025", degree: "Master of Computer Application", school: "St Aloysius Institute of Management & Information Technology", place: "Mangalore, Karnataka" },
@@ -199,7 +200,7 @@ const projects = [
   { id: 1, title: "ThinkNexus", tag: "AI · In progress", status: "in progress", blurb: "a multi-user RAG document platform, in progress",
     key: "thinknexus rag tenant workspace citation ingestion", more: "Under the hood it ingests documents asynchronously with Celery and Redis, chunks them by tokens, creates batched OpenAI embeddings and indexes them idempotently into PostgreSQL through Alembic migrations. Retrieval combines pgvector with full-text search using Reciprocal Rank Fusion, with workspace-level authorization in every query, no-answer handling and prompt-injection defenses.",
     desc: "Multi-tenant RAG document platform: upload PDF, DOCX and TXT files into workspaces and get answers with validated source citations. Async ingestion, hybrid pgvector and full-text retrieval, and streamed answers.",
-    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL + pgvector", "Ollama", "Celery", "Redis", "Docker"] },
+    stack: ["Python", "FastAPI", "Next.js", "TypeScript", "PostgreSQL + pgvector", "OpenAI API", "Celery", "Redis", "Docker"] },
   { id: 2, title: "Skanda Plastics Management System", tag: "Inventory", blurb: "an inventory and stock management platform for plastics manufacturing",
     key: "skanda plastics manufacturing supplier ledger stock inventory reconcil", more: "",
     desc: "Inventory and stock management platform for plastics manufacturing, with automated stock alerts, raw material tracking and supplier ledger reconciliation.",
@@ -211,14 +212,14 @@ const projects = [
 ];
 
 const skills = [
-  { icon: "{ }", name: "Languages", note: "C#, Python, Java, JavaScript (ES6+), TypeScript, SQL, HTML5, CSS3" },
-  { icon: ".NET", name: "Backend & APIs", note: "ASP.NET Core, FastAPI, Node.js, Express, REST APIs, JWT auth, SSE, RDLC reports" },
-  { icon: "✦", name: "Generative AI & LLMs", note: "Ollama, RAG, embeddings and vector search, hybrid search, prompt engineering" },
-  { icon: "DB", name: "Databases & Storage", note: "PostgreSQL (pgvector, full-text search), Oracle, MongoDB, Redis, Alembic, S3-compatible storage" },
-  { icon: "⚛", name: "Frontend", note: "React.js, Next.js, TypeScript, Tailwind CSS, responsive design" },
-  { icon: "☁", name: "Cloud, DevOps & Practices", note: "AWS, GCP, Docker, GitHub Actions CI/CD, Git, Linux/Bash, Agile/Scrum, code reviews" },
+  { icon: "✦", name: "Generative AI & LLMs", note: "RAG, OpenAI API, Sarvam AI, embeddings and vector search, hybrid search, prompt engineering, RAG evaluation, prompt-injection defenses" },
+  { icon: "{ }", name: "Languages", note: "Python, C#, TypeScript, JavaScript (ES6+), SQL, Java" },
+  { icon: ".NET", name: "Backend & APIs", note: "FastAPI, Pydantic, Celery, ASP.NET Core, Node.js, Express, REST APIs, JWT auth, SSE, RDLC reports" },
+  { icon: "DB", name: "Databases & Storage", note: "PostgreSQL (pgvector, full-text search), Oracle, Redis, MongoDB, Alembic, S3-compatible storage" },
+  { icon: "⚛", name: "Frontend", note: "Next.js, React.js, TypeScript, Tailwind CSS, HTML5, CSS3" },
+  { icon: "☁", name: "Cloud, DevOps & Practices", note: "Docker, GCP (Cloud SQL), AWS, GitHub Actions CI/CD, Git, Linux/Bash, Agile/Scrum, code reviews" },
 ];
-const marqueeWords = ["C#", "Python", "Java", "JavaScript", "TypeScript", "ASP.NET Core", "FastAPI", "Node.js", "React", "Next.js", "PostgreSQL", "Oracle", "MongoDB", "Redis", "Docker", "AWS", "GCP", "RAG", "OpenAI API", "Git"];
+const marqueeWords = ["C#", "Python", "Java", "JavaScript", "TypeScript", "ASP.NET Core", "FastAPI", "Node.js", "React", "Next.js", "PostgreSQL", "Oracle", "MongoDB", "Redis", "Docker", "AWS", "GCP", "RAG", "OpenAI API", "Sarvam AI", "Git"];
 const accents = [
   { name: "Navy", value: "#1f3a5f", dark: "#3d68a8" },
   { name: "Forest", value: "#1f5f4a", dark: "#2a7d62" },
@@ -1617,7 +1618,7 @@ function CommandPalette({ open, setOpen, actions }) {
   );
 }
 
-const askSuggestions = ["What does he do at NIC?", "Which databases has he used?", "Tell me about his projects"];
+const askSuggestions = ["What does he do at ITG?", "Which databases has he used?", "Tell me about his projects"];
 
 function buildAskContext() {
   const facts = {
@@ -1654,7 +1655,7 @@ const words = (s) => normText(s).trim().split(" ").filter((w) => w && !STOP.has(
 const lowerFirst = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const joinList = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const orgShort = (e) => e.org.split(" · ")[0];
-const generalFollow = ["What does he do at NIC?", "What are his skills?", "How can I contact him?"];
+const generalFollow = ["What does he do at ITG?", "What are his skills?", "How can I contact him?"];
 
 function lev(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 3;
@@ -1692,44 +1693,44 @@ function buildIntents() {
     I("bot", "", "bot cat assistant chatbot robot", () => "I'm a little cat assistant living in Dion's portfolio. I answer from his CV right here in your browser, so there's no cloud AI and no tokens involved.",
       ["Who is Dion?", "What are his skills?", "Show me his projects"], { phrase: /\bwho are you\b|\bare you (an? )?(ai|bot|real|human|robot|cat|chatgpt|gpt|llm)\b|\bwhat are you\b|\byour name\b|\bhow do you work\b/ }),
     I("migration", "migrat oracle postgresql schema", "database sql legacy convert move",
-      () => "At " + nic + ", " + D + " " + lowerFirst(cur.points[0]), ["What else did he build at NIC?", "Which databases does he know?", "What are his skills?"],
-      { more: () => "He also " + lowerFirst(cur.points[1]) }),
+      () => "At " + nic + ", " + D + " " + lowerFirst(cur.points[2]), ["What reports did he build?", "Which databases does he know?", "What are his skills?"],
+      { more: () => "He also " + lowerFirst(cur.points[3]) }),
     I("reports", "rdlc report municipal administration", "application build",
-      () => "At " + nic + ", he " + lowerFirst(cur.points[1]), ["Tell me about the Oracle migration", "What are his skills?"],
-      { more: () => cur.points[0] }),
-    I("current", "nic informatics current currently junior programmer collectorate govt government employer", "job work role company now position",
-      () => "Right now " + D + " is a " + cur.role + " at " + nic + ", since " + cur.dates.split(" – ")[0] + ". " + cur.points[0],
-      ["Tell me about the Oracle migration", "What internships has he done?", "What is his education?"], { more: () => cur.points[1] }),
+      () => "At " + nic + ", he " + lowerFirst(cur.points[3]), ["Tell me about the Oracle migration", "What are his skills?"],
+      { more: () => "He also " + lowerFirst(cur.points[4]) }),
+    I("current", "itg info tech corporation gsuda nic informatics current currently junior programmer collectorate govt government employer", "job work role company now position",
+      () => "Right now " + D + " is a " + cur.role + " at " + nic + ", since " + cur.dates.split(" – ")[0] + ", working with the National Informatics Centre and GSUDA. He is " + lowerFirst(cur.points[0]),
+      ["Tell me about the Oracle migration", "What internships has he done?", "What is his education?"], { more: () => "He also " + lowerFirst(cur.points[2]) }),
     I("internship", "intern internship kakunje fullstack mangalore", "web developer client",
       () => "He interned as a " + kak.role + " at " + orgShort(kak) + " (" + kak.dates + "): " + lowerFirst(kak.points[0]) + " He also interned at the " + orgShort(gov) + " (" + gov.dates + ").",
-      ["What does he do at NIC?", "What are his skills?"], { more: () => gov.points[0] }),
+      ["What does he do at ITG?", "What are his skills?"], { more: () => gov.points[0] }),
     I("experience", "experience career history employment professional", "work job worked",
       () => "Experience: " + cur.role + " at " + nic + " (" + cur.dates + "); " + kak.role + " at " + orgShort(kak) + " (" + kak.dates + "); and " + gov.role + " at " + orgShort(gov) + " (" + gov.dates + ").",
-      ["Tell me about the Oracle migration", "What internships has he done?", "What is his education?"], { more: () => "At NIC he " + lowerFirst(cur.points[0]) }),
+      ["Tell me about the Oracle migration", "What internships has he done?", "What is his education?"], { more: () => "At ITG he is " + lowerFirst(cur.points[0]) }),
     I("education", "education degree mca bca master bachelor college university qualification study graduate aloysius damodar", "school studied",
-      () => education.map((e) => e.degree + " (" + e.dates + ") from " + e.school + ", " + e.place).join("; and ") + ".", ["What does he do at NIC?", "What are his skills?"]),
+      () => education.map((e) => e.degree + " (" + e.dates + ") from " + e.school + ", " + e.place).join("; and ") + ".", ["What does he do at ITG?", "What are his skills?"]),
     I("projects", "project portfolio", "built website management",
       () => "He has " + projects.length + " projects: " + joinList(projects.map((p) => p.title + " (" + p.blurb + ")")) + ". Ask me about any of them.", ["Tell me about ThinkNexus", "What are his skills?", "How can I contact him?"]),
     I("proglang", "program java python csharp typescript coding", "language code sql",
-      () => D + " programs in C#, Python, Java, JavaScript and TypeScript, and uses SQL for databases.", ["What about the front end?", "And the back end?", "Which databases does he know?"]),
+      () => D + " programs in Python, C#, TypeScript, JavaScript and Java, and uses SQL for databases.", ["What about the front end?", "And the back end?", "Which databases does he know?"]),
     I("frontend", "frontend html css javascript react next tailwind interface", "ui web design responsive typescript",
       () => "On the front end " + D + " works with React.js and Next.js in TypeScript, styled with Tailwind CSS, and builds responsive interfaces.", ["And the back end?", "What are his skills?"]),
     I("backend", "backend aspnet dotnet nodejs express fastapi api rest restful server jwt", "service core celery sse rdlc pydantic",
       () => "On the back end he builds with ASP.NET Core and .NET Core (C#), FastAPI, and Node.js with Express. He designs RESTful APIs and works with JWT authentication, SSE and RDLC reporting.", ["Which databases does he know?", "Tell me about his AI work"]),
     I("databases", "database db sql oracle postgresql mongodb nosql redis pgvector", "data store storage alembic",
-      () => "He works with PostgreSQL (including pgvector and full-text search), Oracle, MongoDB and Redis, uses Alembic migrations and SQL query optimization, and migrated municipal systems from Oracle to PostgreSQL at NIC.", ["Tell me about the Oracle migration", "What are his skills?"]),
+      () => "He works with PostgreSQL (including pgvector and full-text search), Oracle, MongoDB and Redis, uses Alembic migrations and SQL query optimization, and migrated municipal systems from Oracle to PostgreSQL, then on to Google Cloud SQL.", ["Tell me about the Oracle migration", "What are his skills?"]),
     I("tools", "cloud devops aws gcp docker ci cd github actions git linux bash postman version control", "tool pipeline deploy",
-      () => "For cloud and DevOps he uses AWS and Google Cloud, Docker and Docker Compose, CI/CD with GitHub Actions, Git and GitHub, Postman, and Linux/Bash.", ["What are his skills?", "Show me his projects"]),
-    I("ai", "ai generative llm rag openai embedding vector prompt retrieval", "artificial intelligence gpt chatbot",
-      () => D + " works with generative AI: the OpenAI API, retrieval-augmented generation (RAG), embeddings and vector search, hybrid search with Reciprocal Rank Fusion, prompt engineering and RAG evaluation. His ThinkNexus project is a multi-user RAG document platform.", ["Tell me about ThinkNexus", "Show me his projects"]),
+      () => "For cloud and DevOps he uses Google Cloud (including Cloud SQL) and AWS, Docker and Docker Compose, CI/CD with GitHub Actions, Git and GitHub, and Linux/Bash.", ["What are his skills?", "Show me his projects"]),
+    I("ai", "ai generative llm rag sarvam openai embedding vector prompt retrieval", "artificial intelligence gpt chatbot",
+      () => D + " works with generative AI: the OpenAI API, Sarvam AI, retrieval-augmented generation (RAG), embeddings and vector search, hybrid search with Reciprocal Rank Fusion, prompt engineering and RAG evaluation. At work he is developing a RAG application for municipal certificates and records, and his own ThinkNexus project is a multi-user RAG document platform.", ["Tell me about ThinkNexus", "Show me his projects"]),
     I("skills", "skill stack technology tech expertise", "know proficient tool use good",
-      () => D + "'s skills span languages (C#, Python, Java, JavaScript, TypeScript), backend (ASP.NET Core, FastAPI, Node.js), generative AI (OpenAI API, RAG), databases (PostgreSQL, Oracle, MongoDB, Redis), front end (React, Next.js) and cloud/DevOps (AWS, GCP, Docker).", ["What about the front end?", "And the back end?", "Tell me about his AI work"]),
+      () => D + "'s skills span generative AI (RAG, OpenAI API, Sarvam AI), languages (Python, C#, TypeScript, JavaScript, Java), backend (FastAPI, ASP.NET Core, Node.js), databases (PostgreSQL, Oracle, MongoDB, Redis), front end (React, Next.js) and cloud/DevOps (AWS, GCP, Docker).", ["What about the front end?", "And the back end?", "Tell me about his AI work"]),
     I("spoken", "speak spoken konkani french hindi english fluent", "language",
       () => "He speaks " + joinList(languages) + ".", ["Where is he based?", "How can I contact him?"]),
     I("hobbies", "hobby interest bike fishing photography reading", "free time fun outside",
       () => "Outside of work he enjoys " + joinList(hobbies.map(lowerFirst)) + ".", ["Where is he based?", "What are his skills?"]),
     I("location", "location live based located city goa carmona salcete india", "address",
-      () => D + " is based in " + profile.location + ".", ["How can I contact him?", "What does he do at NIC?"], { phrase: /\bwhere\b.*\b(live|based|from|located)\b/ }),
+      () => D + " is based in " + profile.location + ".", ["How can I contact him?", "What does he do at ITG?"], { phrase: /\bwhere\b.*\b(live|based|from|located)\b/ }),
     I("contact", "contact email mail reach phone call linkedin", "hire message touch connect number",
       () => "You can email " + D + " at " + profile.email + ", call " + profile.phone + ", or find him on LinkedIn (" + profile.linkedin.replace("https://www.", "") + "). The contact form further down the page works too.", ["Where is he based?", "Can I download his resume?"]),
     I("resume", "resume cv pdf download", "curriculum vitae",
@@ -1738,11 +1739,11 @@ function buildIntents() {
       () => "His certifications are in the Certifications & achievements section of this page. Click any card there to view the certificate full size.",
       ["What is his education?", "How can I contact him?"]),
     I("availability", "available availability hire hiring opportunity opening relocate remote notice salary", "open looking",
-      () => "I don't have details on his availability. The quickest way to find out is to email him at " + profile.email + ".", ["How can I contact him?", "Can I download his resume?"]),
+      () => "He's open to relocating. I don't have details on his notice period or salary, so the quickest way to find out is to email him at " + profile.email + ".", ["How can I contact him?", "Can I download his resume?"]),
     I("strengths", "strength strong unique best", "why good hire",
-      () => D + " combines hands-on .NET backend and database work in public administration with full-stack and generative AI skills, such as FastAPI, Next.js and RAG. He focuses on building reliable, maintainable software.", ["What does he do at NIC?", "Tell me about ThinkNexus"]),
+      () => D + " builds generative AI applications and also has hands-on .NET backend, database and cloud migration experience from real public-administration systems. He focuses on building reliable, maintainable software.", ["What does he do at ITG?", "Tell me about ThinkNexus"]),
     I("about", "about introduce summary profile overview background dion jesus jorge", "bio person",
-      () => D + " is a " + profile.role.toLowerCase() + " based in Goa, India, with an MCA. He's currently a " + cur.role + " at " + nic + ", working on .NET-based administrative applications.",
+      () => D + " is an " + profile.role + " based in Goa, India, with an MCA. He's currently a " + cur.role + " at " + nic + ", working with the National Informatics Centre on municipal systems.",
       generalFollow, { phrase: /\bwho (is|s) (he|dion|jesus)\b|\btell me about (him|dion|jesus|yourself)\b/, more: () => profile.bio }),
     I("joke", "joke funny", "laugh", () => "Why don't cats play poker in the jungle? Too many cheetahs.", ["What are his skills?", "Show me his projects"]),
   ];
@@ -1975,12 +1976,12 @@ function MiniChat() {
 }
 
 const heroPhrases = [
+  "Building RAG applications with Python and FastAPI.",
   "Building reliable, maintainable applications.",
   "Migrating legacy databases to PostgreSQL.",
   "Building .NET administrative applications.",
   "Developing full-stack web applications.",
   "Delivering solutions to real business needs.",
-  "Integrating AI features into applications.",
 ];
 
 function Typewriter({ phrases, typeSpeed = 55, deleteSpeed = 26, hold = 1900 }) {
@@ -2082,7 +2083,7 @@ function Hero({ accent }) {
   return (
     <section id="top" className="relative mx-auto grid max-w-5xl items-center gap-4 px-5 md:grid-cols-2">
       <div className="pb-8 pt-12 md:py-24">
-        <p className="accent-text mb-4 text-sm font-semibold uppercase tracking-wider">Software Engineer · Goa, India</p>
+        <p className="accent-text mb-4 text-sm font-semibold uppercase tracking-wider">{profile.role} · Goa, India</p>
         <h1 className="display text-3xl leading-[1.12] sm:text-4xl md:text-3xl lg:text-4xl"><Typewriter phrases={heroPhrases} /></h1>
         <p className="mt-4 max-w-md text-lg" style={{ color: "var(--muted)" }}>{profile.bio}</p>
         <div className="mt-8 flex flex-wrap gap-3">
